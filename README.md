@@ -1,6 +1,6 @@
 # Mega-Duo v1.0.17
 
-This package runs one Pearl client and one Z0 client on the selected SM86 NVIDIA GPUs. Both clients remain connected while they alternate work. The rig view combines the activity timeline and keeps two independent hashrates, job counts, and user/developer accepted and rejected counts. A share enters those counts on a reply from the pool. They are session counters, separate from payout and operator dashboard totals.
+This package runs one Pearl client and one Z0 client on the selected NVIDIA GPUs. Both clients remain connected while they alternate work. The rig view combines the activity timeline and keeps two independent hashrates, job counts, and user/developer accepted and rejected counts. A share enters those counts on a reply from the pool. They are session counters, separate from payout and operator dashboard totals.
 
 See `RELEASE-NOTES.md` for changes in v1.0.17.
 
