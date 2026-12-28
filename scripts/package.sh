@@ -14,6 +14,7 @@ mkdir -p "$dest/lib" "$out"
 cp -r "$root/source/wrapper/." "$dest/"
 cp -r "$root/licenses" "$dest/"
 cp "$root"/{README,PEARL-POOLS,RELEASE-NOTES}.md "$dest/"
+python3 "$root/standalone/build/runtime.py" "$dest" linux
 install -m755 "$pearl" "$dest/pearl"
 install -m755 "$z0" "$dest/z0"
 export CARGO_TARGET_DIR="$stage/renderer"

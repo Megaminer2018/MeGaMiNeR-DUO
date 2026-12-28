@@ -14,7 +14,7 @@ See `RELEASE-NOTES.md` for changes in v1.0.17.
 
 ## Standalone setup
 
-Install Python 3.11 or newer and a compatible NVIDIA driver with `nvidia-smi` available. On Linux use glibc 2.35 or newer. Extract the entire archive. Copy `miner.example.json` to `miner.json` and enter your Pearl wallet, Z0 login, pools and worker names. Omit `gpu` to select all visible SM86 cards, or specify a list such as `[0, 1]`.
+The package includes its own Python runtime. Install a compatible NVIDIA driver with `nvidia-smi` available. On Linux use glibc 2.35 or newer. Extract the entire archive. Copy `miner.example.json` to `miner.json` and enter your Pearl wallet, Z0 login, pools and worker names. Omit `gpu` to select all visible SM86 cards, or specify a list such as `[0, 1]`.
 
 On Linux:
 
@@ -63,7 +63,7 @@ The DUO header shows each configured payout address. When Z0 has no display wall
 
 The Hive miner console shows DUO using the Z0 dashboard. Press the displayed shortcut key, or click the labeled controls in a terminal that forwards mouse events. R and Q ask for confirmation. When a miner process exits unexpectedly, the supervisor logs its exit status and the time since each GPU last completed a handoff in `megaminer-dual.log`. Neon is theme 1 and the default on a fresh install. The eight header rows show both wallets, rates, shares, averages, connections, job timing and fee clocks. Each lane’s efficiency uses the shared GPU wattage. A tilde marks a local hashrate average, an asterisk marks partial coverage and a dash marks unavailable data. The activity log identifies each Pearl pool receipt by its submitted job number and physical GPU index, including replies that arrive after a job change. Redirected output uses plain text. The browser view listens on rig loopback port 4077. To view it from a workstation, forward that port using your usual HiveOS SSH login, then open `http://127.0.0.1:4077/`. The included `preview.html` opens directly and contains labeled sample data. The live status JSON and HTML are written under `/var/log/miner/megaminer-dual`. Normal Hive miner stop sends the supervisor a shutdown signal and drains both processes.
 
-This build targets x86-64 HiveOS with glibc 2.35 or newer, Python 3.8+, jq, util-linux and a compatible NVIDIA driver. It includes the NVRTC runtime and the SM86 Pearl kernel bundle. The supervisor acquires the GPU lock, checks for an existing compute process, and monitors temperature and completed GPU handoffs. An 80 °C cutoff applies. Set HiveOS's ordinary rig controls for your hardware.
+This build targets x86-64 HiveOS with glibc 2.35 or newer, the HiveOS system utilities jq and util-linux and a compatible NVIDIA driver. It includes the NVRTC runtime and the SM86 Pearl kernel bundle. The supervisor acquires the GPU lock, checks for an existing compute process, and monitors temperature and completed GPU handoffs. An 80 °C cutoff applies. Set HiveOS's ordinary rig controls for your hardware.
 
 ## Developer sessions
 

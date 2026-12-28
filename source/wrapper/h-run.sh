@@ -11,4 +11,4 @@ dir=$(dirname "$CUSTOM_LOG_BASENAME")
 mkdir -p "$dir/state"
 export XDG_STATE_HOME="$dir/state" LD_LIBRARY_PATH="$PWD/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export PYTHONUNBUFFERED=1
-exec python3 ./run.py "$CUSTOM_CONFIG_FILENAME" "$dir"
+exec ./runtime/python/bin/python3.12 -E -s -B ./run.py "$CUSTOM_CONFIG_FILENAME" "$dir"

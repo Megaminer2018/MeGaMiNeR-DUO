@@ -23,6 +23,8 @@ From the DUO checkout, set `Z0_RENDERER_SOURCE` to the absolute path of the Z0 c
 scripts/package.sh /path/to/pearl/target/debug/tominer /path/to/z0/target/debug/z0-miner /path/to/dist
 ```
 
+The packaging scripts fetch the pinned portable CPython archive and verify its SHA-256. For offline packaging, set `DUO_RUNTIME_CACHE` to the directory containing the archive named by `standalone/build/runtime.py`. The miner uses its local runtime after extraction.
+
 ## Standalone Linux and Windows
 
 Package the Linux launcher and native engines with Python 3.12 or newer. Supply the HiveOS archive and its adjacent SHA-256 file.

@@ -3,4 +3,4 @@ set -eu
 umask 077
 base=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 export LD_LIBRARY_PATH="$base/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-exec python3 "$base/start.py" "$@"
+exec "$base/runtime/python/bin/python3.12" -E -s -B "$base/start.py" "$@"

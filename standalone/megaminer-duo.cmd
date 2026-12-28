@@ -1,4 +1,5 @@
 @echo off
 setlocal
-py -3 -X utf8 "%~dp0start.py" %*
+set "PATH=%~dp0runtime\python;%PATH%"
+"%~dp0runtime\python\python.exe" -E -s -B -X utf8 "%~dp0start.py" %*
 exit /b %errorlevel%

@@ -9,6 +9,8 @@ import tarfile
 import tempfile
 import zipfile
 
+from runtime import install as install_runtime
+
 STANDALONE = Path(__file__).resolve().parents[1]
 SOURCE = STANDALONE.parent
 VERSION = next(line.split("=", 1)[1] for line in (SOURCE / "source/wrapper/h-manifest.conf").read_text().splitlines() if line.startswith("CUSTOM_VERSION="))
@@ -62,6 +64,7 @@ def windows(stage, native, nvrtc):
         copy(dll, stage / dll.name)
         if name == "nvrtc64_":
             copy(dll, stage / "nvrtc.dll")
+    install_runtime(stage, "windows")
     shutil.copytree(SOURCE / "licenses", stage / "licenses")
     copy(STANDALONE / "megaminer-duo.cmd", stage / "megaminer-duo.cmd")
 
