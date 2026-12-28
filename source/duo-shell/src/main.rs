@@ -47,7 +47,7 @@ mod renderer {
             let _ = signal_hook::low_level::raise(signal_hook::consts::SIGTERM);
         });
         let show_at = (env::args().nth(1).as_deref() == Some("--after-banner"))
-            .then(|| Instant::now() + Duration::from_secs(2));
+            .then(|| Instant::now() + Duration::from_secs(60));
         interactive(&rx, show_at)
     }
 }

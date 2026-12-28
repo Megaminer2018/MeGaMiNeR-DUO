@@ -1,4 +1,4 @@
-# Pearl pool requirements for Mega-Duo v1.0.17
+# Pearl pool requirements for Mega-Duo v1.1.0
 
 Reviewed December 26, 2026. A flight sheet can supply a custom host, port, transport, wallet or pool-issued login, worker and password. A compatible login still requires a matching Stratum dialect, proof encoding and current job format. The rows below describe published setup requirements. Pool acceptance with this release requires a matching share acknowledgment.
 

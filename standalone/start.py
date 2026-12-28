@@ -36,14 +36,14 @@ def verify():
                 raise ValueError("Package checksum mismatch for "+name)
 
 def main():
-    parser = argparse.ArgumentParser(description="Mega-Duo v1.0.17")
+    parser = argparse.ArgumentParser(description="Mega-Duo v1.1.0")
     parser.add_argument("--config",type=Path,default=Path("miner.json"))
     parser.add_argument("--check",action="store_true",help="verify package and configuration, then exit")
     args = parser.parse_args()
     verify()
     cfg = config(args.config)
     if args.check:
-        print("Mega-Duo v1.0.17 package and configuration verified")
+        print("Mega-Duo v1.1.0 package and configuration verified")
         return
     state_base = os.environ.get("LOCALAPPDATA") if os.name == "nt" else os.environ.get("XDG_STATE_HOME")
     directory = Path(state_base or Path.home()/".local/state")/"megaminer-duo"

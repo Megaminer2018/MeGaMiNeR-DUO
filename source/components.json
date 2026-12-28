@@ -25,7 +25,7 @@
       "kernels/cuda/jobprep.cu",
       "xtask/src/nvcc.rs"
     ],
-    "executable_sha256": "0a5daf19c9a54a89ca68d787c615302513c8e52bcecd3b1da10e971d5dfb4897"
+    "executable_sha256": "7fc4eaede17a811f1736c9342ea3ed9acc68907ef9c7241e2193799b20979c30"
   },
   "z0": {
     "upstream": "https://github.com/Megaminer2018/MeGaMiNeR-z0-Miner",
@@ -40,7 +40,7 @@
     "executable_sha256": "ff3ea87a133b3c35905ca6363bec23d063b7488cf4fc445f0f688118fcb9e278"
   },
   "wrapper": {
-    "version": "1.0.17",
+    "version": "1.1.0",
     "scheduler_default_z0_percent": 7
   }
 }

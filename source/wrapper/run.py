@@ -74,13 +74,13 @@ def select_cards(selection):
             if auto:
                 continue
             raise ValueError(f"GPU {index} is outside CUDA_VISIBLE_DEVICES")
-        if arch != "8.6":
+        if arch not in {"8.6", "8.9", "12.0"}:
             if auto:
                 continue
-            raise ValueError("This package contains the SM86 kernel bundle")
+            raise ValueError("Select a compatible NVIDIA GeForce RTX 30, 40, or 50 series GPU")
         cards.append((pci, gpu, int(index)))
     if not cards:
-        raise ValueError("No visible SM86 GPUs are available for DUO")
+        raise ValueError("No supported NVIDIA CUDA GPUs are visible to DUO")
     if len({gpu for _, gpu, _ in cards}) != len(cards):
         raise ValueError("Two selectors refer to the same GPU")
     return sorted(cards)
