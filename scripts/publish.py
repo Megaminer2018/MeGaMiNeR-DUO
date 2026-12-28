@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import time
 from urllib.request import urlopen
 
 REPO = "Megaminer2018/MeGaMiNeR-DUO"
@@ -16,6 +17,17 @@ def run(*args):
 def releases(tag):
     pages = json.loads(run("gh", "api", "--paginate", "--slurp", f"repos/{REPO}/releases?per_page=100"))
     return [r for page in pages for r in page if r["tag_name"] == tag]
+
+def find_release(tag):
+    # GitHub can return a successful draft creation before the release appears
+    # in its listing. Retry only the read, both before and after creation.
+    for delay in (0, 1, 2, 4, 8):
+        if delay:
+            time.sleep(delay)
+        matches = releases(tag)
+        if matches:
+            return matches
+    return []
 
 def digest(stream):
     return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -43,14 +55,14 @@ def publish(dist):
     refs = {name: sha for sha, name in (line.split() for line in remote.splitlines())}
     if refs.get(ref + "^{}", refs.get(ref)) != head:
         raise ValueError("The remote tag must point to the release checkout")
-    matches = releases(tag)
+    matches = find_release(tag)
     if len(matches) > 1:
         raise ValueError("Multiple matching GitHub releases require review")
     common = ("--repo", REPO)
     if not matches:
         run("gh", "release", "create", tag, *common, "--draft", "--verify-tag", "--title",
             f"Mega-Duo {tag}", "--notes-file", str(ROOT / "RELEASE-NOTES.md"))
-        matches = releases(tag)
+        matches = find_release(tag)
     if len(matches) != 1:
         raise ValueError("Could not identify a single release")
     release = matches[0]
