@@ -1,0 +1,46 @@
+{
+  "pearl": {
+    "upstream": "https://github.com/tomprl/tominer",
+    "commit": "16a9932fc7538fa499685191b5c52b9b085af7e4",
+    "overlay_files": [
+      "Cargo.toml",
+      "crates/tominer-api/tests/api_tests.rs",
+      "crates/tominer-core/src/types.rs",
+      "crates/tominer-daemon/src/cli.rs",
+      "crates/tominer-daemon/src/device_turn.rs",
+      "crates/tominer-daemon/src/gpu_pipeline.rs",
+      "crates/tominer-daemon/src/gpu_runtime.rs",
+      "crates/tominer-daemon/src/main.rs",
+      "crates/tominer-pearl/src/lib.rs",
+      "crates/tominer-pearl/src/proof/mod.rs",
+      "crates/tominer-pearl/src/selftest.rs",
+      "crates/tominer-pearl/src/startup_reference.rs",
+      "crates/tominer-stratum/src/codec.rs",
+      "crates/tominer-stratum/src/failover.rs",
+      "crates/tominer-stratum/src/fee.rs",
+      "crates/tominer-stratum/src/fee_clock.rs",
+      "crates/tominer-stratum/src/lib.rs",
+      "crates/tominer-stratum/src/session.rs",
+      "crates/tominer-stratum/src/share_writer.rs",
+      "kernels/cuda/jobprep.cu",
+      "xtask/src/nvcc.rs"
+    ],
+    "executable_sha256": "0a5daf19c9a54a89ca68d787c615302513c8e52bcecd3b1da10e971d5dfb4897"
+  },
+  "z0": {
+    "upstream": "https://github.com/Megaminer2018/MeGaMiNeR-z0-Miner",
+    "commit": "6570170274a069c51448532d570dd4821470a685",
+    "overlay_files": [
+      "quantus/crates/engine-cuda/src/lib.rs",
+      "src/miner/device_turn.rs",
+      "src/miner/engines.rs",
+      "src/miner/fee.rs",
+      "src/miner.rs"
+    ],
+    "executable_sha256": "ff3ea87a133b3c35905ca6363bec23d063b7488cf4fc445f0f688118fcb9e278"
+  },
+  "wrapper": {
+    "version": "1.0.17",
+    "scheduler_default_z0_percent": 7
+  }
+}
