@@ -1,0 +1,12 @@
+{
+  "gpu": [0, 1],
+  "pearl_pool": "stratum+tcp://ca.pearlski.jetskipool.ai:6970",
+  "pearl_login": "YOUR_PEARL_WALLET",
+  "pearl_worker": "rig01",
+  "pearl_password": "x",
+  "z0_pool": "stratum+tcp://z0.rabidmining.com:23335",
+  "z0_login": "YOUR_REGISTERED_RABID_ACCOUNT",
+  "z0_worker": "rig01",
+  "z0_password": "YOUR_RABID_PASSWORD",
+  "z0_percent": 7
+}

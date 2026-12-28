@@ -37,13 +37,15 @@ def publish(dist):
     version = re.search(r"^CUSTOM_VERSION=(\d+\.\d+\.\d+)$", manifest, re.M).group(1)
     tag = f"v{version}"
     package = dist / f"megaminer-dual-{version}.tar.gz"
-    checksum = dist / (package.name + ".sha256")
+    packages = (package, dist / f"Mega-Duo-{tag}-linux-x86_64.tar.gz", dist / f"Mega-Duo-{tag}-windows-x64.zip")
     assets = {}
-    for path in (package, checksum):
-        with path.open("rb") as f:
-            assets[path.name] = digest(f)
-    if checksum.read_text().split() != [assets[package.name], package.name]:
-        raise ValueError("Checksum file does not match the archive")
+    for archive in packages:
+        checksum = dist / (archive.name + ".sha256")
+        for path in (archive, checksum):
+            with path.open("rb") as f:
+                assets[path.name] = digest(f)
+        if checksum.read_text().split() != [assets[archive.name], archive.name]:
+            raise ValueError(f"Checksum file does not match {archive.name}")
     archived_manifest = run("tar", "-xOzf", str(package), "megaminer-dual/h-manifest.conf")
     if archived_manifest != manifest.strip():
         raise ValueError("Package and release manifest differ")

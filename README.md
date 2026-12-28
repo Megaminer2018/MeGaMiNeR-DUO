@@ -1,14 +1,41 @@
-# Mega-Duo v1.0.17 for HiveOS
+# Mega-Duo v1.0.17
 
 This package runs one Pearl client and one Z0 client on the selected SM86 NVIDIA GPUs. Both clients remain connected while they alternate work. The rig view combines the activity timeline and keeps two independent hashrates, job counts, and user/developer accepted and rejected counts. A share enters those counts on a reply from the pool. They are session counters, separate from payout and operator dashboard totals.
 
 See `RELEASE-NOTES.md` for changes in v1.0.17.
 
+## Download
+
+| Platform | Package |
+| --- | --- |
+| HiveOS Custom | [megaminer-dual-1.0.17.tar.gz](https://github.com/Megaminer2018/MeGaMiNeR-DUO/releases/download/v1.0.17/megaminer-dual-1.0.17.tar.gz) |
+| Linux x86-64 | [Mega-Duo-v1.0.17-linux-x86_64.tar.gz](https://github.com/Megaminer2018/MeGaMiNeR-DUO/releases/download/v1.0.17/Mega-Duo-v1.0.17-linux-x86_64.tar.gz) |
+| Windows x64 | [Mega-Duo-v1.0.17-windows-x64.zip](https://github.com/Megaminer2018/MeGaMiNeR-DUO/releases/download/v1.0.17/Mega-Duo-v1.0.17-windows-x64.zip) |
+
+## Standalone setup
+
+Install Python 3.11 or newer and a compatible NVIDIA driver with `nvidia-smi` available. On Linux use glibc 2.35 or newer. Extract the entire archive. Copy `miner.example.json` to `miner.json` and enter your Pearl wallet, Z0 login, pools and worker names. Omit `gpu` to select all visible SM86 cards, or specify a list such as `[0, 1]`.
+
+On Linux:
+
+```sh
+chmod 600 miner.json
+./megaminer-duo --config miner.json --check
+./megaminer-duo --config miner.json
+```
+
+On Windows, from PowerShell:
+
+```powershell
+.\megaminer-duo.cmd --config miner.json --check
+.\megaminer-duo.cmd --config miner.json
+```
+
 ## GPU scheduling
 
 DUO targets 7% of completed GPU grant time for Z0 on each selected card. Set `"z0_percent": 10` in Extra config to use 10%, or choose another whole percentage from 1 through 25. Pearl releases its card after its CUDA fence. The scheduler then allows Z0 to complete enough short, fenced batches to approach its share. Timing is tracked separately on each card. Grant time includes host-side work inside each turn, so achieved kernel utilization and pool hashrate can differ from the configured percentage.
 
-## Flight sheet
+## HiveOS Custom flight sheet
 
 Select coin PRL, choose your Pearl wallet, set Pool to **Configure in miner**, and choose **Custom**. Set miner name to `megaminer-dual`, leave the algorithm unset, and use this installation URL:
 

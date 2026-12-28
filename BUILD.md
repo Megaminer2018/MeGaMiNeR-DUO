@@ -1,4 +1,4 @@
-# Build Mega-Duo v1.0.17 for HiveOS
+# Build Mega-Duo v1.0.17
 
 The public source contains the DUO wrapper, terminal and web interfaces, diagnostics, and changes to both native mining engines. For each engine, check out the upstream Git commit recorded in `source/components.json`. Copy the files from `source/overlays/<coin>/` into that checkout, preserving relative paths. The two engine hashes in the manifest identify the shipped Linux executables. The embedded Z0 engine retains its upstream protocol version.
 
@@ -22,6 +22,16 @@ From the DUO checkout, set `Z0_RENDERER_SOURCE` to the absolute path of the Z0 c
 ```sh
 scripts/package.sh /path/to/pearl/target/debug/tominer /path/to/z0/target/debug/z0-miner /path/to/dist
 ```
+
+## Standalone Linux and Windows
+
+Package the Linux launcher and native engines with Python 3.12 or newer. Supply the HiveOS archive and its adjacent SHA-256 file.
+
+```sh
+python3 standalone/build/package.py --out /path/to/dist --hive-archive /path/to/dist/megaminer-dual-1.0.17.tar.gz
+```
+
+For Windows, use the **Build Mega-Duo for Windows x64** workflow with the intended public Pearl fee address configured as the Actions secret `DUO_PEARL_RECEIVER`. It builds MSVC executables from the same pinned source and CUDA bundle and packages them with the Windows NVRTC runtime. Retrieve the archive and checksum from the workflow artifact.
 
 ## Publish with the GitHub CLI
 

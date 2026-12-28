@@ -1,0 +1,39 @@
+name: Build Mega-Duo for Windows x64
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Prepare native build tools
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          $patch = Join-Path $env:ProgramFiles 'Git/usr/bin'
+          if (!(Test-Path "$patch/patch.exe")) { throw 'GNU patch is required' }
+          $patch >> $env:GITHUB_PATH
+      - name: Compile native engines, package and test
+        shell: pwsh
+        env:
+          DUO_PEARL_RECEIVER: ${{ secrets.DUO_PEARL_RECEIVER }}
+          PYTHONUTF8: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:DUO_PEARL_RECEIVER.Trim() -notmatch '^prl1[a-z0-9]{36,100}$') { throw 'Missing release payout address' }
+          $env:MEGA_PEARL_RECEIVER_FILE = Join-Path $env:RUNNER_TEMP 'duo-receiver'
+          [IO.File]::WriteAllText($env:MEGA_PEARL_RECEIVER_FILE, $env:DUO_PEARL_RECEIVER.Trim())
+          Remove-Item Env:DUO_PEARL_RECEIVER
+          try { py -3 standalone/build/windows.py; exit $LASTEXITCODE }
+          finally { Remove-Item $env:MEGA_PEARL_RECEIVER_FILE -ErrorAction SilentlyContinue }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mega-duo-windows-x64
+          path: out/*
+          if-no-files-found: error
+          retention-days: 7
