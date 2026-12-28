@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import time
 import math
-from header import PACKAGE_VERSION, display_terms
+from header import PACKAGE_VERSION, diff, display_terms
 
 def now():
     return datetime.now(timezone.utc).strftime("%H:%M:%S")
@@ -58,7 +58,34 @@ def pci_key(value):
         return f"{int(match[1],16):04x}:{match[2]}"
 
 
-def pearl_event_detail(state, line, kind, role):
+# Only forward known Stratum messages. Raw tracing fields can contain login data.
+PEARL_POOL_MESSAGES = (
+    ("authorized Pearl Stratum v2 session", "Connected via Pearl Stratum v2"),
+    ("authorized legacy Stratum V1 session", "Connected via Stratum V1"),
+    ("pool connect/authorize failed", "Pool connection or authorization failed"),
+    ("Stratum session ended unexpectedly", "Pool session ended, reconnect scheduled"),
+    ("Pearl fee login unavailable", "Dev login unavailable, restoring user"),
+    ("primary pool recovered", "Primary pool recovered, switching back"),
+    ("switching to failover pool", "Switching to failover pool"),
+    ("updated Pearl mining geometry", "Pool updated mining parameters"),
+    ("pool message", "Pool sent a message"),
+)
+
+
+def pearl_pool_info(line):
+    match = re.search(r"\btominer_stratum::(?:failover|session):\s+(.+)", line)
+    if match:
+        body = match[1]
+        if body.startswith("Pearl authorized session payee="):
+            role = re.match(r"Pearl authorized session payee=(user|developer)\b", body)
+            if role:
+                return "Authorized " + ("Dev" if role[1] == "developer" else "user") + " session"
+        for prefix, detail in PEARL_POOL_MESSAGES:
+            if body.startswith(prefix):
+                return detail
+
+
+def pearl_event_detail(state, line, kind, role, job_diff=None):
     job = re.search(r"\bjob_number=(\d+)\b", line)
     generation = int(job[1]) if job else None
     if kind == "Job":
@@ -68,6 +95,8 @@ def pearl_event_detail(state, line, kind, role):
             if len(state.pearl_jobs) > 1024:
                 state.pearl_jobs.popitem(last=False)
         message = f"JOB #{number}"
+        if job_diff is not None:
+            message += f"  Diff {diff(job_diff)}"
         if generation is not None and generation != number:
             message += f"  engine gen {generation}"
         return message, role
@@ -112,12 +141,14 @@ def observe(s,coin,line):
             row["connected"]=True
         elif "connected=false" in line:
             row.update(connected=False,connected_since=None)
+        line_diff = None
         if "status summary" in line or "received new mining job" in line:
             difficulty=re.search(r"\bdiff=(?:Some\()?([0-9.eE+-]+)",line)
             if difficulty:
                 try:
                     value=float(difficulty[1])
-                    if math.isfinite(value) and value>=0: row["difficulty"]=value
+                    if math.isfinite(value) and value>=0:
+                        line_diff = row["difficulty"] = value
                 except ValueError:
                     pass
             stale=re.search(r"\bstale=(\d+)",line)
@@ -134,6 +165,10 @@ def observe(s,coin,line):
                     if int(idx)<len(rates) and math.isfinite(hs) and "connected=false" not in line:
                         rates[int(idx)]=hs
                 row.update(hs=sum(rates),rates=rates,rate_timestamp=sampled)
+            info = pearl_pool_info(line)
+            if info:
+                record(s, coin, "Info", info, stamp)
+                return s["events"][0]
             return
     else:
         if "session connecting" in line:
@@ -147,7 +182,7 @@ def observe(s,coin,line):
         row["last_job"]=stamp
         row["job_time"]=sampled
     if coin=="pearl":
-        detail, owner = pearl_event_detail(s,line,kind,row["phase"])
+        detail, owner = pearl_event_detail(s,line,kind,row["phase"],line_diff)
     else:
         detail, owner = row["phase"]+" session", row["phase"]
     if kind!="Job":
