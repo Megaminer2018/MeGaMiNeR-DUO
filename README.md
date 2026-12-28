@@ -2,7 +2,7 @@
 
 This package runs one Pearl client and one Z0 client on the selected SM86 NVIDIA GPUs. Both clients remain connected while they alternate work. The rig view combines the activity timeline and keeps two independent hashrates, job counts, and user/developer accepted and rejected counts. A share enters those counts on a reply from the pool. They are session counters, separate from payout and operator dashboard totals.
 
-See `RELEASE-NOTES.md` for the Z0 fee-clock correction and qualification status.
+See `RELEASE-NOTES.md` for changes in v1.0.17.
 
 ## GPU scheduling
 
@@ -50,15 +50,9 @@ Coin symbols come from the flight sheet. In a dual-enabled miner entry, select *
 
 [Hive miner reporting format](https://github.com/minershive/hiveos-linux/blob/master/hive/miners/MINERS.md) · [Custom miner template](https://github.com/minershive/hive-pooltemplates/blob/master/miners/custom.json) · [Exported dual flight-sheet example](https://hiveon.com/forum/t/gminer-3-09-etc-zil-kaspa-dualmining-not-working/79454)
 
-## GPU job preparation and diagnostics
+## Share response times and logs
 
-The SM86 bundle supplies the range-offset CUDA kernel used to prepare later slabs of large Pearl jobs. Earlier bundles computed those slabs on the CPU while holding the GPU grant.
-
-Pearl's Activity MS column shows elapsed milliseconds from submission to its matching pool acknowledgment, for both accepted and rejected shares. Older engine logs can omit this measurement.
-
-The diagnostic package records per-device scheduler socket events and CUDA driver/kernel activity in bounded rings on a monotonic clock. At a worker stall or unexpected exit, it writes a private `scheduler-stall-*.json` under the miner log directory. It keeps the newest eight dumps. GPU entries identify the PCI bus, UUID, owner, pending peer, latest grant and last completed handoff. Driver events and actual GPU kernel completion records share CUPTI correlation IDs. Missing device timing remains unknown. A CUDA timeout is recorded when the driver returns one. The scheduler watchdog has its own separate stop reason.
-
-For a local diagnostic, `DUO_TRACE_STACKS=1` also samples the native stacks of the miner's own children during long grants. This briefly pauses each sampled thread. `DUO_SCHED_TRACE=0` disables instrumentation. The package build uses the matching CUDA 13.5 CUPTI headers and elfutils libdw development headers. Set `DUO_DW_INCLUDE` for a private header directory.
+The Activity MS column shows how long the Pearl pool took to acknowledge a submitted share. If mining stops unexpectedly, the miner writes a scheduler log under `/var/log/miner/megaminer-dual`.
 
 ## Source and verification
 

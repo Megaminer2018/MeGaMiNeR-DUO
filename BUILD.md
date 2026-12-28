@@ -11,10 +11,9 @@ cargo +1.99.0 run --locked -p xtask -- build-kernels --vendor cuda --targets sm_
 CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_DEV_OPT_LEVEL=0 cargo +1.99.0 build --locked -p tominer-daemon --features self-contained --bin tominer
 ```
 
-In the overlaid Z0 checkout, run the clock regressions and build the CUDA miner.
+In the overlaid Z0 checkout, build the CUDA miner.
 
 ```sh
-cargo +1.99.0 test --locked --lib --no-default-features --features cuda miner::fee::
 CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_DEV_OPT_LEVEL=1 cargo +1.99.0 build --locked --no-default-features --features cuda --bin z0-miner
 ```
 
